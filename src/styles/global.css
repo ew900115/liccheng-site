@@ -890,8 +890,8 @@ button {
 }
 .reveal {
   opacity:0;
-  transform:translateY(30px);
-  transition:opacity 2s cubic-bezier(.22,1,.36,1),transform 2s cubic-bezier(.22,1,.36,1)
+  transform:translateY(40px);
+  transition:opacity 3s cubic-bezier(.22,1,.36,1),transform 3s cubic-bezier(.22,1,.36,1)
 }
 .reveal.is-visible {
   opacity:1;

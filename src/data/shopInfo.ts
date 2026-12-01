@@ -5,6 +5,7 @@ export const shopInfo = {
   tel: '0912-267-588',
   email: 'licheng2004@zohomail.com',
   address: '新北市新莊區民安西路 252 巷 17 號 2 樓',
+  addressEn: '2 F., No. 17, Ln. 252, Min\'an W. Rd., Xinzhuang Dist., New Taipei City 242069, Taiwan (R.O.C.)',
   hours: '週一至週五 11:00 – 20:30（週六、週日公休）',
   line: '0912267588',
   mapUrl: 'https://www.google.com/maps/dir/?api=1&destination=新北市新莊區民安西路252巷17號2樓',

@@ -1,5 +1,6 @@
 ---
 import { shopInfo } from '../data/shopInfo';
+import { asset } from '../lib/paths';
 ---
 
 <footer class="site-footer" id="contact">
@@ -9,9 +10,10 @@ import { shopInfo } from '../data/shopInfo';
         <div class="brand footer-brand">
           <img
           class="company-logo"
-          src="/liccheng-site/LClogo.png"
+          src={asset('LClogo.png')}
           width="44"
           height="48"
+          alt="力丞實業有限公司標誌"
           />
           <span>
             <strong>力丞實業</strong>
@@ -32,7 +34,8 @@ import { shopInfo } from '../data/shopInfo';
 
         <a
           class="footer-phone"
-          href={`email:${shopInfo.email}`}
+          href={`tel:${shopInfo.tel}`}
+          aria-label={`致電 ${shopInfo.phone}`}
         >
           {shopInfo.phone} <span>↗</span>
         </a>
@@ -57,11 +60,10 @@ import { shopInfo } from '../data/shopInfo';
 
         <p class="line-placeholder">
           LINE 官方ID：{shopInfo.line}
-          <small>
         </p>
         <p>
-        Email address：
-        <a href={`mailto:${shopInfo.email}`}>{shopInfo.email}</a>
+          Email：
+          <a href={`mailto:${shopInfo.email}`}>{shopInfo.email}</a>
         </p>
       </div>
     </div>

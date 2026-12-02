@@ -1,21 +1,19 @@
 ---
 import '../styles/global.css';
+import { asset, basePath } from '../lib/paths';
 import { shopInfo } from '../data/shopInfo';
 import { services } from '../data/services';
-
 const {
   title = '力丞實業有限公司｜電路板維修・機械零件加工（新北新莊）',
   description = '新北新莊力丞實業專營工業電路板檢測維修、焊接修復與機械零件加工製作。提供現場親送、預約收件與全台寄修，檢測後透明報價、施工前確認。',
   noindex = false,
 } = Astro.props;
-
-const site = Astro.site ?? new URL('https://ew900115.github.io');
+const site = Astro.site ?? new URL('https://www.lichengind.com');
 const siteUrl = new URL(basePath, site);
 const canonical = new URL(Astro.url.pathname, site);
 const logoUrl = new URL(asset('LClogo.png'), site).href;
 const ogImageUrl = new URL(asset('og-image.png'), site).href;
 const businessId = `${siteUrl.href}#business`;
-
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -80,7 +78,6 @@ const jsonLd = {
   ],
 };
 ---
-
 <!doctype html>
 <html lang="zh-Hant-TW">
   <head>
@@ -91,11 +88,9 @@ const jsonLd = {
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#f7f8f7" />
     <title>{title}</title>
-
     {!noindex && <link rel="canonical" href={canonical.href} />}
     <link rel="icon" type="image/png" href={logoUrl} />
     <link rel="apple-touch-icon" href={logoUrl} />
-
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="力丞實業有限公司" />
     <meta property="og:locale" content="zh_TW" />
@@ -110,7 +105,6 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />

@@ -1234,8 +1234,7 @@ button {
     transform:none
   }
 }
-.site-footer address,
-.site-footer .footer-address {
-  font-size: 0.8rem;
-  line-height: 1.4;
+.site-footer .address-en {
+  font-size: 0.78rem;
+  line-height: 1.35;
 }

@@ -1234,3 +1234,8 @@ button {
     transform:none
   }
 }
+.site-footer address,
+.site-footer .footer-address {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}

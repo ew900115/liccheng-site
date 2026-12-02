@@ -1,6 +1,6 @@
 # 力丞實業有限公司－維修工作室網站
 
-以 Astro + Vanilla CSS/JavaScript 建置的繁體中文企業形象與需求登記網站，已附 GitHub Actions 自動部署 GitHub Pages 設定。
+以 Astro + Vanilla CSS/JavaScript 建置的繁體中文企業形象與需求登記網站
 
 ## 使用 GitHub 免費發布
 
@@ -29,11 +29,11 @@ npm run preview
 
 ## 上線前必須確認
 
-1. `src/data/shopInfo.ts` 中的公司資訊、電話、地址、營業時間是否正確。
-2. LINE ID `@lab-repair` 是 placeholder，請換成實際官方帳號連結／ID。
-3. `src/data/repairLogs.ts` 的案例是示意資料，已在網站標示為非實績；正式上線前請替換成取得授權的真實案例，或移除該區。
-4. 線上需求表單目前只在瀏覽器產生摘要與單號，不會將資料傳送到伺服器。正式收件需串接後端、表單服務或 CRM，並補上隱私權告知與資料保存規範。
-5. GitHub Pages 免費提供靜態網站託管；本專案目前不包含後端資料庫或表單收件服務。
+1. `src/data/shopInfo.ts` 中的公司資訊、電話、地址、營業時間
+2. LINE ID `@lab-repair` 是 placeholder，官方帳號連結／ID
+3. `src/data/repairLogs.ts` 的案例資料，已在網站標示
+4. 線上需求表單目前只在瀏覽器產生摘要與單號，不會將資料傳送到伺服器。正式收件於line/email/phone
+5. GitHub Pages 免費提供靜態網站託管；本專案目前不包含後端資料庫或表單收件服務
 
 ## 專案結構
 
@@ -43,3 +43,22 @@ npm run preview
 - `src/pages/index.astro`：首頁組裝
 - `src/styles/global.css`：完整設計系統與響應式樣式
 - `.github/workflows/deploy.yml`：GitHub Actions 自動部署流程
+
+## 目前狀態(2026/12/02)
+
+- 網站已成功部署至 Cloudflare Pages。
+- 公司網域：[https://www.lichengind.com/](https://www.lichengind.com/)
+- GitHub Pages 仍保留作為備援：
+  [https://ew900115.github.io/liccheng-site/](https://ew900115.github.io/liccheng-site/)
+- 網站目前在公司網域可正常載入。
+- 內部資源路徑已使用 `import.meta.env.BASE_URL`，因此網站可同時正常運作於 GitHub Pages 與公司網域。
+
+## 部署設定
+
+- 部署平台：Cloudflare Pages
+- GitHub 儲存庫：[https://github.com/ew900115/licheng-site](https://github.com/ew900115/licheng-site)
+- 正式分支：`main`
+- 建置指令：`npm run build`
+- 建置輸出資料夾：`dist`
+- 部署指令：無
+- 預覽指令：無

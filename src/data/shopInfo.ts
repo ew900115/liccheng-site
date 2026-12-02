@@ -3,7 +3,7 @@ export const shopInfo = {
   shortName: '力丞實業',
   phone: '0912-267-588',
   tel: '0912-267-588',
-  email: 'licheng2004@zohomail.com',
+  email: 'service@lichengind.com',
   address: '新北市新莊區民安西路 252 巷 17 號 2 樓',
   addressEn: '2 F., No. 17, Ln. 252, Min\'an W. Rd., Xinzhuang Dist., New Taipei City 242069, Taiwan (R.O.C.)',
   hours: '週一至週五 11:00 – 20:30（週六、週日公休）',

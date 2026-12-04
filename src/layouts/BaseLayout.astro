@@ -9,10 +9,10 @@ const {
   noindex = false,
 } = Astro.props;
 const site = Astro.site ?? new URL('https://www.lichengind.com');
-const siteUrl = new URL(basePath, site);
-const canonical = new URL(Astro.url.pathname, site);
-const logoUrl = new URL(asset('LClogo.png'), site).href;
-const ogImageUrl = new URL(asset('og-image.png'), site).href;
+const siteUrl = new URL('/', site);
+const canonical = new URL('/' + Astro.url.pathname.slice(basePath.length).replace(/^\/+/, ''), site);
+const logoUrl = new URL('/LClogo.png', site).href;
+const ogImageUrl = new URL('/og-image.png', site).href;
 const businessId = `${siteUrl.href}#business`;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -89,7 +89,7 @@ const jsonLd = {
     <meta name="theme-color" content="#f7f8f7" />
     <title>{title}</title>
     {!noindex && <link rel="canonical" href={canonical.href} />}
-    <link rel="icon" type="image/png" href={logoUrl} />
+    <link rel="icon" type="image/png" href={asset('LClogo.png')} />
     <link rel="apple-touch-icon" href={logoUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="力丞實業有限公司" />

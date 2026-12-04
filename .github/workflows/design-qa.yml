@@ -1,0 +1,60 @@
+name: Design branch quality checks
+
+on:
+  push:
+    branches:
+      - design/improvements
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  astro-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Audit production dependencies (informational)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+      - name: Production root build
+        run: npm run build
+        env:
+          SITE_BASE: /
+      - name: Confirm built homepage
+        run: test -s dist/index.html
+      - name: GitHub Pages subpath compatibility build
+        run: npm run build
+        env:
+          SITE_BASE: /licheng-site/
+      - name: Confirm subpath homepage
+        run: test -s dist/index.html
+      - name: Rebuild root output for browser checks
+        run: npm run build
+        env:
+          SITE_BASE: /
+      - name: Install temporary Playwright browser tooling
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Responsive and interactive browser smoke
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/astro-preview.log 2>&1 &
+          sleep 4
+          node scripts/design-smoke.mjs
+      - name: Save desktop/tablet/mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: taste-v4-screenshots
+          path: artifacts/*.png
+          if-no-files-found: warn

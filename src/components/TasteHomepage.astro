@@ -1,0 +1,206 @@
+---
+import { existsSync } from 'node:fs';
+import { asset } from '../lib/paths';
+import { shopInfo } from '../data/shopInfo';
+import { services } from '../data/services';
+import { repairLogs } from '../data/repairLogs';
+const hasHeroPhoto = existsSync('public/images/hero-industrial.webp');
+const steps = [
+  { n:'01', title:'說明需求', text:'提供故障現象與設備型號，或零件樣品、尺寸及圖面。' },
+  { n:'02', title:'檢測與評估', text:'確認電路問題、材料條件與加工可行性，再提出報價。' },
+  { n:'03', title:'確認後施作', text:'報價與處理範圍取得同意後，安排修復或加工。' },
+  { n:'04', title:'測試與交件', text:'依案件性質確認功能或尺寸，說明交付及相關約定。' },
+];
+---
+<section class="taste-hero" id="top" aria-labelledby="taste-hero-heading">
+  <div class="taste-container taste-hero-inner">
+    <div class="taste-hero-topline">
+      <span class="taste-micro">LICHENG INDUSTRIAL</span>
+      <span class="taste-hero-location">新北市新莊區 · 工業維修與零件製作</span>
+    </div>
+    <div class="taste-hero-grid">
+      <div class="taste-hero-content">
+        <div class="taste-overline"><span class="taste-accent-dash"></span> 設備維修 / 零件加工</div>
+        <h1 id="taste-hero-heading">工業電路板<br/><em>檢測維修。</em><br/>機械零件<br/>加工製作。</h1>
+        <p class="taste-hero-lead">設備異常需要找出原因，零件損壞需要重新製作。我們從檢測、量測與需求確認開始，評估適合的處理方式。</p>
+        <div class="taste-hero-actions">
+          <a class="taste-primary-action" href="#intake">整理送修需求 <span aria-hidden="true">↗</span></a>
+          <a class="taste-text-action" href={'tel:' + shopInfo.tel}>直接電話洽詢 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="taste-hero-fact">
+          <span class="taste-fact-rule"></span>
+          <span>先確認需求與報價，再進行維修或加工。</span>
+        </div>
+      </div>
+      <div class="taste-hero-visual">
+        {hasHeroPhoto ? (
+          <img class="taste-hero-photo" src={asset('images/hero-industrial.webp')} alt="工業電路板焊接、機械車削與金屬零件製作的情境示意圖" width="1648" height="928" loading="eager" fetchpriority="high" />
+        ) : (
+          <div class="taste-engineering-art" role="img" aria-label="工業電路板、精密量測及車削零件的工程線稿示意">
+            <svg viewBox="0 0 700 800" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="taste-dotgrid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#81918c" opacity=".4"/></pattern>
+                <linearGradient id="taste-brass" x1="0" x2="1"><stop offset="0" stop-color="#d7e0dc"/><stop offset=".45" stop-color="#778782"/><stop offset="1" stop-color="#c8d2cd"/></linearGradient>
+              </defs>
+              <rect width="700" height="800" fill="#273432"/>
+              <rect width="700" height="800" fill="url(#taste-dotgrid)"/>
+              <g stroke="#8ea39c" stroke-width="2" fill="none" opacity=".52">
+                <path d="M-40 135H215V225H330V350H475"/><path d="M0 380H130V310H265V402H360"/><path d="M430 0V140H535V290H700"/><path d="M0 565H220V500H320V610H560"/><path d="M490 800V700H595V560H700"/>
+              </g>
+              <g transform="translate(93 128) rotate(-8 230 190)">
+                <rect x="0" y="0" width="450" height="370" rx="14" fill="#233d34" stroke="#a1b6a9" stroke-width="4"/>
+                <rect x="22" y="22" width="406" height="326" rx="4" fill="#284c3a" stroke="#688575"/>
+                <g stroke="#b9a878" stroke-width="3" fill="none" opacity=".85">
+                  <path d="M26 60H118V142H190V208H290"/><path d="M28 280H115V230H205V130H322"/><path d="M428 88H350V160H275V245H170"/><path d="M426 310H340V275H255"/>
+                  <path d="M100 20V82M166 20V98M242 20V84M310 20V108"/>
+                </g>
+                <rect x="122" y="107" width="178" height="140" rx="5" fill="#171f1d" stroke="#bcc9c1" stroke-width="3"/>
+                <rect x="145" y="130" width="132" height="96" fill="#303e38" stroke="#718981"/>
+                <g fill="#d7a04c"><circle cx="52" cy="62" r="8"/><circle cx="397" cy="95" r="8"/><circle cx="57" cy="304" r="8"/><circle cx="372" cy="318" r="8"/></g>
+                <g fill="#d0d9d3"><rect x="38" y="124" width="30" height="18" rx="3"/><rect x="344" y="208" width="48" height="25" rx="3"/><rect x="90" y="280" width="70" height="22" rx="3"/></g>
+                <g fill="#9cafa6"><rect x="120" y="310" width="16" height="35"/><rect x="146" y="310" width="16" height="35"/><rect x="172" y="310" width="16" height="35"/><rect x="198" y="310" width="16" height="35"/></g>
+              </g>
+              <g transform="translate(365 510)">
+                <ellipse cx="130" cy="152" rx="180" ry="42" fill="#182421" opacity=".85"/>
+                <ellipse cx="130" cy="92" rx="138" ry="48" fill="url(#taste-brass)" stroke="#f0f3ee" stroke-width="4"/>
+                <path d="M-8 92v66c0 28 62 48 138 48s138-20 138-48V92" fill="url(#taste-brass)" stroke="#e2eae5" stroke-width="4"/>
+                <ellipse cx="130" cy="92" rx="61" ry="23" fill="#33443f" stroke="#e7eee7" stroke-width="8"/>
+                <path d="M69 92v65c0 13 27 24 61 24s61-11 61-24V92" fill="#344840" stroke="#a9b9b1" stroke-width="4"/>
+              </g>
+              <g fill="#d56b43"><circle cx="610" cy="156" r="6"/><circle cx="310" cy="560" r="6"/><circle cx="92" cy="664" r="6"/></g>
+              <g stroke="#d56b43" stroke-width="2" fill="none"><path d="M608 156l-75 85h-50"/><path d="M310 560l-75 76h-60"/></g>
+            </svg>
+          </div>
+        )}
+        <span class="taste-visual-side-label">PCB / MACHINING</span>
+      </div>
+    </div>
+    <a class="taste-scroll-cue" href="#services">了解服務內容 <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<section class="taste-facts" aria-label="聯絡與收件方式">
+  <div class="taste-container taste-facts-inner">
+    <p><span>服務地點</span><strong>新北市新莊區</strong></p>
+    <p><span>營業時間</span><strong>週一至週五 09:00–18:30</strong></p>
+    <p><span>收件方式</span><strong>預約親送與全台寄送</strong></p>
+  </div>
+</section>
+
+<section class="taste-services" id="services" aria-labelledby="taste-services-title">
+  <div class="taste-container">
+    <div class="taste-section-head">
+      <div><p class="taste-kicker">專業服務</p><h2 id="taste-services-title">兩個領域，<br/>同樣重視細節。</h2></div>
+      <p class="taste-section-lead">維修從故障確認開始，零件製作從規格釐清開始。服務內容與可行性依個案評估。</p>
+    </div>
+    <div class="taste-service-list">
+      {services.map((service, index) => (
+        <article class:list={['taste-service-panel', index === 0 ? 'taste-service-pcb' : 'taste-service-metal']}>
+          <div class="taste-service-visual" aria-hidden="true">
+            {index === 0 ? (
+              <svg viewBox="0 0 480 370" fill="none">
+                <rect x="40" y="20" width="400" height="330" rx="12" stroke="currentColor" stroke-width="2"/>
+                <rect x="91" y="64" width="298" height="242" rx="5" stroke="currentColor" stroke-width="1.3" opacity=".65"/>
+                <rect x="170" y="127" width="145" height="116" rx="4" stroke="currentColor" stroke-width="2"/>
+                <g stroke="currentColor" stroke-width="2" opacity=".65"><path d="M40 99h73v73h57"/><path d="M40 275h88v-59h42"/><path d="M315 157h74v-57h51"/><path d="M315 211h64v55h61"/><path d="M195 127V64M239 127V64M281 127V64M190 243v63M240 243v63M285 243v63"/></g>
+                <g fill="#c95d36"><circle cx="113" cy="99" r="7"/><circle cx="128" cy="275" r="7"/><circle cx="389" cy="100" r="7"/><circle cx="379" cy="266" r="7"/></g>
+                <g stroke="currentColor" stroke-width="1.5" opacity=".5"><path d="M196 184h94"/><path d="M243 149v75"/><circle cx="243" cy="186" r="23"/></g>
+              </svg>
+            ) : (
+              <svg viewBox="0 0 480 370" fill="none">
+                <g stroke="currentColor" stroke-width="2"><path d="M65 101h350v166H65z"/><path d="M65 101l65-46h220l65 46"/><path d="M65 267l65 46h220l65-46"/><path d="M130 55v258M350 55v258"/><ellipse cx="240" cy="184" rx="92" ry="78"/><ellipse cx="240" cy="184" rx="48" ry="40"/></g>
+                <g stroke="#c95d36" stroke-width="2"><path d="M65 29h350M65 20v18M415 20v18"/><path d="M440 101v166M430 101h19M430 267h19"/></g>
+                <g stroke="currentColor" opacity=".4"><path d="M240 22v328M24 184h430" stroke-dasharray="6 8"/></g>
+              </svg>
+            )}
+          </div>
+          <div class="taste-service-copy">
+            <div class="taste-service-label"><span>{service.number}</span><span>{service.en}</span></div>
+            <h3>{service.title}</h3>
+            <p>{service.intro}</p>
+            {service.items && <ul>{service.items.map(item => <li>{item}</li>)}</ul>}
+            {service.groups && <div class="taste-service-groups">{service.groups.map(group => <div><b>{group[0]}</b><p>{group[1]}</p></div>)}</div>}
+            <p class="taste-service-note">{service.note}</p>
+            <a class="taste-inline-link" href="#intake">說明這類需求 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="taste-approach" aria-labelledby="taste-approach-title">
+  <div class="taste-container taste-approach-grid">
+    <div class="taste-approach-number" aria-hidden="true">01<span> / 04</span></div>
+    <div>
+      <p class="taste-kicker">處理方式</p>
+      <h2 id="taste-approach-title">先理解問題，<br/>再決定怎麼修。</h2>
+      <p>不論是控制板異常或零件損耗，處理前都需要足夠的設備資訊、量測結果或尺寸依據。評估後才確認能否承接與報價。</p>
+      <a href="#process" class="taste-inline-link">查看完整流程 <span aria-hidden="true">↘</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="taste-examples" id="logs" aria-labelledby="taste-examples-title">
+  <div class="taste-container">
+    <div class="taste-section-head">
+      <div><p class="taste-kicker">常見需求</p><h2 id="taste-examples-title">從這些問題<br/>開始評估。</h2></div>
+      <div class="taste-examples-intro">
+        <p>以下內容用於說明可能遇到的設備狀況與加工需求，並非經確認的實際完工紀錄。</p>
+        <div class="taste-filter-buttons" role="group" aria-label="篩選需求種類">
+          <button type="button" class="taste-filter active" data-taste-filter="all" aria-pressed="true">全部</button>
+          <button type="button" class="taste-filter" data-taste-filter="PCB板" aria-pressed="false">電路板</button>
+          <button type="button" class="taste-filter" data-taste-filter="機械零件加工、製作" aria-pressed="false">零件加工</button>
+        </div>
+      </div>
+    </div>
+    <div class="taste-example-list">
+      {repairLogs.map((log, index) => (
+        <details class="taste-example" data-taste-category={log.category}>
+          <summary>
+            <span class="taste-example-index">{String(index + 1).padStart(2, '0')}</span>
+            <span class="taste-example-title"><strong>{log.device}</strong><small>{log.category === 'PCB板' ? '電路檢測維修' : '機械零件製作'}</small></span>
+            <span class="taste-example-arrow" aria-hidden="true">＋</span>
+          </summary>
+          <div class="taste-example-detail">
+            <div><b>異常／需求</b><p>{log.symptom}</p></div>
+            <div><b>檢測／評估</b><p>{log.diagnosis}</p></div>
+            <div><b>預計處理方式</b><p>{log.solution}</p></div>
+            <p class="taste-example-notice">情境示例，交期與費用須依個別案件另行確認。</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="taste-process" id="process" aria-labelledby="taste-process-title">
+  <div class="taste-container">
+    <div class="taste-section-head">
+      <div><p class="taste-kicker">合作流程</p><h2 id="taste-process-title">從提出需求<br/>到完成交件。</h2></div>
+      <p class="taste-section-lead">各階段需提供的資訊不同，先確認條件，減少後續溝通落差。</p>
+    </div>
+    <ol class="taste-process-list">
+      {steps.map(step => <li><span class="taste-process-num">{step.n}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}
+    </ol>
+    <div class="taste-process-note"><span>報價原則</span><p>實際費用、交期、測試內容及保固範圍，以雙方確認的個案條件為準。</p></div>
+  </div>
+</section>
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-taste-filter]');
+  const exampleRows = document.querySelectorAll<HTMLElement>('[data-taste-category]');
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const category = button.dataset.tasteFilter;
+      filterButtons.forEach(item => {
+        const selected = item === button;
+        item.classList.toggle('active', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+      exampleRows.forEach(row => {
+        row.hidden = category !== 'all' && row.dataset.tasteCategory !== category;
+        if (row.hidden) (row as HTMLDetailsElement).open = false;
+      });
+    });
+  });
+</script>

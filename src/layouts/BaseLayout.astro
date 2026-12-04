@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/taste.css';
 import { asset, basePath } from '../lib/paths';
 import { shopInfo } from '../data/shopInfo';
 import { services } from '../data/services';
@@ -9,10 +10,10 @@ const {
   noindex = false,
 } = Astro.props;
 const site = Astro.site ?? new URL('https://www.lichengind.com');
-const siteUrl = new URL(basePath, site);
-const canonical = new URL(Astro.url.pathname, site);
-const logoUrl = new URL(asset('LClogo.png'), site).href;
-const ogImageUrl = new URL(asset('og-image.png'), site).href;
+const siteUrl = new URL('/', site);
+const canonical = new URL('/' + Astro.url.pathname.slice(basePath.length).replace(/^\/+/, ''), site);
+const logoUrl = new URL('/LClogo.png', site).href;
+const ogImageUrl = new URL('/og-image.png', site).href;
 const businessId = `${siteUrl.href}#business`;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -54,8 +55,8 @@ const jsonLd = {
         {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          opens: '11:00',
-          closes: '20:30',
+          opens: shopInfo.opening.opens,
+          closes: shopInfo.opening.closes,
         },
       ],
       priceRange: '依檢測結果報價',
@@ -79,17 +80,19 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" data-type="service" data-radius="sharp" data-motion="quiet">
   <head>
     <meta name="google-site-verification" content="4D-1HDWvRsy7fg2RL45Ve0UH9Yyja9YBjXfb7gcPQH8" />
     <meta charset="UTF-8" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#f7f8f7" />
+    <meta name="theme-color" content="#f5f2eb" />
     <title>{title}</title>
     {!noindex && <link rel="canonical" href={canonical.href} />}
-    <link rel="icon" type="image/png" href={logoUrl} />
+    <link rel="icon" type="image/png" href={asset('LClogo.png')} />
     <link rel="apple-touch-icon" href={logoUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="力丞實業有限公司" />
@@ -107,8 +110,8 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body><slot /></body>
+  <body><a class="skip-link" href="#main-content">跳至主要內容</a><slot /></body>
 </html>

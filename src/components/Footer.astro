@@ -1,86 +1,38 @@
 ---
 import { shopInfo } from '../data/shopInfo';
 import { asset } from '../lib/paths';
+import { existsSync } from 'node:fs';
+const hasHeroPhoto = existsSync('public/images/hero-industrial.webp');
 ---
-
 <footer class="site-footer" id="contact">
   <div class="section-wrap">
     <div class="footer-main">
       <div>
         <div class="brand footer-brand">
-          <img
-          class="company-logo"
-          src={asset('LClogo.png')}
-          width="44"
-          height="48"
-          alt="力丞實業有限公司標誌"
-          />
-          <span>
-            <strong>力丞實業</strong>
-            <small>LICHENG INDUSTRIAL CO.,LTD.</small>
-          </span>
+          <img class="company-logo" src={asset('LClogo.png')} width="44" height="48" alt="力丞實業有限公司標誌" loading="lazy" />
+          <span><strong>力丞實業有限公司</strong><small>LICHENG INDUSTRIAL CO., LTD.</small></span>
         </div>
-
-        <h2>
-          讓設備回到<br />
-          可靠的工作狀態。
-        </h2>
-
-        <p>電路板維修與機械零件加工製作</p>
+        <h2>有設備需要維修，<br/>或零件需要製作？</h2>
+        <p>來電說明設備狀況，或先整理需求內容，再與工作室聯絡。</p>
+        <a class="taste-primary-action" href="#intake">整理送修需求 <span aria-hidden="true">↗</span></a>
       </div>
-
       <div class="footer-contact">
-        <p class="eyebrow">CONTACT / 06</p>
-
-        <a
-          class="footer-phone"
-          href={`tel:${shopInfo.tel}`}
-          aria-label={`致電 ${shopInfo.phone}`}
-        >
-          {shopInfo.phone} <span>↗</span>
-        </a>
-
+        <p class="eyebrow">聯絡工作室</p>
+        <a class="footer-phone" href={'tel:' + shopInfo.tel} aria-label={'致電 ' + shopInfo.phone}>{shopInfo.phone}<span aria-hidden="true"> ↗</span></a>
         <p>{shopInfo.address}</p>
-
-        <p class="address-en">
-          2F., No. 17, Lane 252, Min'an W. Rd.,<br />
-          Xinzhuang District, New Taipei City 242, Taiwan
-        </p>
-
         <p>{shopInfo.hours}</p>
-
+        <p>LINE ID：{shopInfo.line}</p>
+        <p><a href={'mailto:' + shopInfo.email}>{shopInfo.email}</a></p>
         <div class="footer-links">
-          <a
-            href={shopInfo.mapUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Google Maps 導航 ↗
-          </a>
-
-          <a href="#intake">
-            線上需求登記 ↗
-          </a>
+          <a href={shopInfo.mapUrl} target="_blank" rel="noopener noreferrer">開啟 Google Maps <span aria-hidden="true">↗</span></a>
+          <a href="#services">查看服務項目 <span aria-hidden="true">↗</span></a>
         </div>
-
-        <p class="line-placeholder">
-          官方LINE ID：{shopInfo.line}
-        </p>
-        <p>
-          Email：
-          <a href={`mailto:${shopInfo.email}`}>{shopInfo.email}</a>
-        </p>
       </div>
     </div>
-
     <div class="footer-bottom">
-      <span>
-        © 2004 力丞實業有限公司
-      </span>
-
-      <span class="mono">
-        OBSERVE / DIAGNOSE / RESTORE
-      </span>
+      <span>© {new Date().getFullYear()} 力丞實業有限公司</span>
+      <span>工業電路板維修 · 機械零件加工</span>
     </div>
+    {hasHeroPhoto && <p class="taste-art-disclosure">首頁主視覺為 AI 生成之服務情境示意，非實際工作室照片。</p>}
   </div>
 </footer>

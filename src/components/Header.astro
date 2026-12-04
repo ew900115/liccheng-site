@@ -12,17 +12,19 @@ import { asset } from '../lib/paths';
   alt="力丞實業有限公司標誌"
 />
 <span><strong>力丞實業有限公司</strong><small>LICHENG INDUSTRIAL CO.,LTD.</small></span></a>
- <nav aria-label="主要導覽">
+ <nav id="primary-nav" aria-label="主要導覽">
   <a href="#services">服務項目</a>
   <a href="#logs">維修紀錄</a>
   <a href="#process">服務流程</a>
   <a href="#contact">聯絡資訊</a>
 </nav>
-  <div class="header-actions"><span class="status"><i class="status-dot"></i><span data-open-status>狀態確認中</span></span><a class="button button-dark header-call" href={`tel:${shopInfo.tel}`}>立即致電 <span>↗</span></a><button class="menu-toggle" aria-label="開啟選單" aria-expanded="false">☰</button></div>
+  <div class="header-actions"><span class="status"><i class="status-dot"></i><span data-open-status>狀態確認中</span></span><a class="button button-dark header-call" href={`tel:${shopInfo.tel}`}>立即致電 <span>↗</span></a><button class="menu-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="primary-nav">☰</button></div>
   
 </header>
 <script>
 const toggle = document.querySelector('.menu-toggle');
-toggle?.addEventListener('click', () => { const open = document.body.classList.toggle('nav-open'); toggle.setAttribute('aria-expanded', String(open)); });
-document.querySelectorAll('.site-header nav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('nav-open')));
+const setOpen = (open: boolean) => { document.body.classList.toggle('nav-open', open); toggle?.setAttribute('aria-expanded', String(open)); toggle?.setAttribute('aria-label', open ? '關閉選單' : '開啟選單'); };
+toggle?.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
+document.querySelectorAll('.site-header nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setOpen(false); (toggle as HTMLElement)?.focus(); } });
 </script>

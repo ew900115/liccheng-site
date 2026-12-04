@@ -12,17 +12,47 @@ import { asset } from '../lib/paths';
   alt="力丞實業有限公司標誌"
 />
 <span><strong>力丞實業有限公司</strong><small>LICHENG INDUSTRIAL CO.,LTD.</small></span></a>
- <nav aria-label="主要導覽">
+ <nav id="primary-nav" aria-label="主要導覽">
   <a href="#services">服務項目</a>
   <a href="#logs">維修紀錄</a>
   <a href="#process">服務流程</a>
   <a href="#contact">聯絡資訊</a>
 </nav>
-  <div class="header-actions"><span class="status"><i class="status-dot"></i><span data-open-status>狀態確認中</span></span><a class="button button-dark header-call" href={`tel:${shopInfo.tel}`}>立即致電 <span>↗</span></a><button class="menu-toggle" aria-label="開啟選單" aria-expanded="false">☰</button></div>
+  <div class="header-actions"><span class="status"><i class="status-dot"></i><span data-open-status>狀態確認中</span></span><a class="button button-dark header-call" href={`tel:${shopInfo.tel}`}>立即致電 <span>↗</span></a><button class="menu-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="primary-nav">☰</button></div>
   
 </header>
 <script>
-const toggle = document.querySelector('.menu-toggle');
-toggle?.addEventListener('click', () => { const open = document.body.classList.toggle('nav-open'); toggle.setAttribute('aria-expanded', String(open)); });
-document.querySelectorAll('.site-header nav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('nav-open')));
+const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+const navLinks = document.querySelectorAll<HTMLAnchorElement>('.site-header nav a');
+function setOpen(open: boolean) {
+  document.body.classList.toggle('nav-open', open);
+  toggle?.setAttribute('aria-expanded', String(open));
+  toggle?.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+  if (toggle) toggle.textContent = open ? '×' : '☰';
+}
+toggle?.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
+navLinks.forEach(a => a.addEventListener('click', () => setOpen(false)));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setOpen(false); toggle?.focus(); }
+});
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+    if (visible) navLinks.forEach(link => {
+      if (link.hash === '#' + visible.target.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
+  ['top','services','logs','process','intake','contact'].forEach(id => {
+    const section = document.getElementById(id);
+    if (section) observer.observe(section);
+  });
+}
 </script>
+<style>
+.site-header nav a {position:relative;min-height:44px;display:inline-flex;align-items:center}
+.site-header nav a::after {content:"";position:absolute;bottom:4px;left:0;right:0;height:2px;background:#b53d17;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.site-header nav a:hover::after,.site-header nav a[aria-current]::after {transform:scaleX(1)}
+.menu-toggle {min-width:44px;min-height:44px}
+@media(prefers-reduced-motion:reduce){.site-header nav a::after{transition:none}}
+</style>

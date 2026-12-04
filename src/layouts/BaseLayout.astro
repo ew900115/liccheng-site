@@ -54,8 +54,8 @@ const jsonLd = {
         {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          opens: '11:00',
-          closes: '20:30',
+          opens: shopInfo.opening.opens,
+          closes: shopInfo.opening.closes,
         },
       ],
       priceRange: '依檢測結果報價',
@@ -107,8 +107,8 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body><slot /></body>
+  <body><a class="skip-link" href="#main-content">跳至主要內容</a><slot /></body>
 </html>

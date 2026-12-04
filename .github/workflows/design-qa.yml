@@ -38,3 +38,23 @@ jobs:
           SITE_BASE: /licheng-site/
       - name: Confirm subpath homepage
         run: test -s dist/index.html
+      - name: Rebuild root output for browser checks
+        run: npm run build
+        env:
+          SITE_BASE: /
+      - name: Install temporary Playwright browser tooling
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Responsive and interactive browser smoke
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/astro-preview.log 2>&1 &
+          sleep 4
+          node scripts/design-smoke.mjs
+      - name: Save desktop/tablet/mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: taste-v4-screenshots
+          path: artifacts/*.png
+          if-no-files-found: warn

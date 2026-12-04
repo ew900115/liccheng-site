@@ -155,17 +155,24 @@ const steps = [
       </div>
     </div>
     <div class="taste-example-list">
-      {repairLogs.map((log, index) => (
+      {repairLogs.map((log) => (
         <details class="taste-example" data-taste-category={log.category}>
           <summary>
-            <span class="taste-example-index">{String(index + 1).padStart(2, '0')}</span>
-            <span class="taste-example-title"><strong>{log.device}</strong><small>{log.category === 'PCB板' ? '電路檢測維修' : '機械零件製作'}</small></span>
-            <span class="taste-example-arrow" aria-hidden="true">＋</span>
+            <span class="taste-example-meta">
+              <span class="taste-example-index">{log.id}</span>
+              <span class="taste-example-category">{log.category}</span>
+            </span>
+            <span class="taste-example-title"><strong>{log.device}</strong></span>
+            <span class="taste-example-toggle">
+              <span class="taste-example-closed">展開詳細說明</span>
+              <span class="taste-example-open">收合詳細說明</span>
+              <span class="taste-example-arrow" aria-hidden="true">＋</span>
+            </span>
           </summary>
           <div class="taste-example-detail">
-            <div><b>異常／需求</b><p>{log.symptom}</p></div>
-            <div><b>檢測／評估</b><p>{log.diagnosis}</p></div>
-            <div><b>預計處理方式</b><p>{log.solution}</p></div>
+            <div><b>01 / 異常現象／需求</b><p>{log.symptom}</p></div>
+            <div><b>02 / 檢測與量測發現</b><p>{log.diagnosis}</p></div>
+            <div><b>03 / 修復／加工工序</b><p>{log.solution}</p></div>
             <p class="taste-example-notice">情境示例，交期與費用須依個別案件另行確認。</p>
           </div>
         </details>

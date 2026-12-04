@@ -293,3 +293,26 @@ body {background:var(--taste-paper); color:var(--taste-ink); font-size:16px; lin
 }
 
 .taste-art-disclosure {font-size:12px;color:#afc0b4;margin:17px 0 0;line-height:1.6}
+
+/* V1 repair-log card layout, with V4 native disclosure */
+.taste-example-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;border:0}
+.taste-example {min-width:0;border:1px solid #52625b;background:transparent;transition:border-color .2s,background .2s}
+.taste-example:hover,.taste-example[open] {border-color:#dc9277;background:#283732}
+.taste-example summary {display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:22px;min-height:190px;list-style:none}
+.taste-example summary::marker {content:""}
+.taste-example-meta {display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.taste-example-index {font:500 13px var(--mono);color:#e19a81}
+.taste-example-category {font-size:12px;color:#b8c8c0;overflow-wrap:anywhere}
+.taste-example-title {display:block;min-width:0}
+.taste-example-title strong {display:block;font-size:20px;line-height:1.5;overflow-wrap:anywhere}
+.taste-example-toggle {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid #52625b;color:#e19a81;font-size:14px;min-height:44px}
+.taste-example-arrow {display:inline-block;flex:none;text-align:center;font-size:25px;line-height:1}
+.taste-example-open {display:none}
+.taste-example[open] .taste-example-open {display:inline}
+.taste-example[open] .taste-example-closed {display:none}
+.taste-example-detail {display:block;padding:0 22px 22px}
+.taste-example-detail>div {border-top:1px solid #52625b;padding:14px 0}
+.taste-example-detail p {font-size:15px;line-height:1.8}
+.taste-example-notice {border-top:1px solid #52625b;padding-top:14px;margin:0!important}
+@media(max-width:1000px) {.taste-example-list {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px) {.taste-example-list {grid-template-columns:minmax(0,1fr)}.taste-example summary {padding:20px;min-height:0;gap:14px}.taste-example-detail {padding:0 20px 20px}}

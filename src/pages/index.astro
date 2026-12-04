@@ -1,11 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import HeroObservatory from '../components/HeroObservatory.astro';
-import QuickInfoStrip from '../components/QuickInfoStrip.astro';
-import ServicesMatrix from '../components/ServicesMatrix.astro';
-import RepairLogs from '../components/RepairLogs.astro';
-import IntakeProcess from '../components/IntakeProcess.astro';
+import TasteHomepage from '../components/TasteHomepage.astro';
 import BookingIntakeForm from '../components/BookingIntakeForm.astro';
 import Footer from '../components/Footer.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
@@ -13,23 +9,26 @@ import MobileActionBar from '../components/MobileActionBar.astro';
 <BaseLayout>
   <Header />
   <main id="main-content" tabindex="-1">
-    <HeroObservatory />
-    <QuickInfoStrip />
-    <ServicesMatrix />
-    <RepairLogs />
-    <IntakeProcess />
+    <TasteHomepage />
     <BookingIntakeForm />
   </main>
   <Footer />
   <MobileActionBar />
   <script>
     import { shopInfo } from '../data/shopInfo';
-    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
-    const get = (type: string) => parts.find(p => p.type === type)?.value;
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Taipei', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(new Date());
+    const get = (type: string) => parts.find(part => part.type === type)?.value;
     const minutes = Number(get('hour')) * 60 + Number(get('minute'));
-    const open = !['Sat', 'Sun'].includes(get('weekday') ?? '') && minutes >= shopInfo.opening.startMinutes && minutes < shopInfo.opening.endMinutes;
-    document.querySelectorAll('[data-open-status]').forEach(el => { el.textContent = open ? '營業中 / OPEN' : '目前休息 / CLOSED'; el.closest('.status')?.classList.toggle('is-open', open); });
-    const intakeLink = document.querySelector('.mobile-action-bar a[href="#intake"]');
-    intakeLink?.addEventListener('click', () => setTimeout(() => document.querySelector('#intake-form select')?.focus(), 450));
+    const open = !['Sat','Sun'].includes(get('weekday') ?? '') &&
+      minutes >= shopInfo.opening.startMinutes && minutes < shopInfo.opening.endMinutes;
+    document.querySelectorAll('[data-open-status]').forEach(el => {
+      el.textContent = open ? '營業中' : '目前休息';
+      el.closest('.status')?.classList.toggle('is-open',open);
+    });
+    document.querySelector('.mobile-action-bar a[href="#intake"]')
+      ?.addEventListener('click',() => setTimeout(
+        () => document.querySelector<HTMLElement>('#intake-form select')?.focus(), 150));
   </script>
 </BaseLayout>

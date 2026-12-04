@@ -19,9 +19,16 @@ import { repairLogs } from '../data/repairLogs';
       </p>
     </div>
 
+    <details class="logs-disclosure">
+      <summary class="logs-disclosure-toggle">
+        <span class="logs-view-label">點擊查看維修與加工案例 <small>（{repairLogs.length} 項）</small></span>
+        <span class="logs-hide-label">收合維修與加工案例</span>
+        <span class="logs-disclosure-arrow" aria-hidden="true">＋</span>
+      </summary>
+      <div class="logs-disclosure-content">
     <div class="filter-row" role="group" aria-label="案例分類篩選">
       <button type="button" aria-pressed="true" class="filter-button active" data-filter="全部紀錄">
-        維修紀錄 <span>06</span>
+        維修紀錄 <span>{String(repairLogs.length).padStart(2, "0")}</span>
       </button>
 
       <button type="button" aria-pressed="false" class="filter-button" data-filter="PCB板">
@@ -36,7 +43,7 @@ import { repairLogs } from '../data/repairLogs';
     <div class="logs-grid v1-collapsible-grid">
       {
         repairLogs.map((log) => (
-          <details class="log-card reveal" data-category={log.category}>
+          <details class="log-card" data-category={log.category}>
             <summary class="log-summary">
             <div class="log-top">
               <span class="mono">{log.id}</span>
@@ -74,6 +81,8 @@ import { repairLogs } from '../data/repairLogs';
     <p class="logs-disclaimer">
       ※ 以下為服務情境示例，非經確認的實際完工紀錄；交期與費用僅供說明，依個案評估。
     </p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -114,4 +123,18 @@ import { repairLogs } from '../data/repairLogs';
   .filter-button { min-height: 44px; }
   .log-card { overflow-wrap: anywhere; }
   @media (prefers-reduced-motion: reduce) { .log-arrow { transition: none; } }
+  .logs-disclosure-toggle {display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:58px;padding:15px 22px;border:1px solid #d94e1f;color:#f5f6f4;background:#1b2022;cursor:pointer;list-style:none;font-size:16px;font-weight:600;transition:background .2s,border-color .2s}
+  .logs-disclosure-toggle::-webkit-details-marker {display:none}
+  .logs-disclosure-toggle::marker {content:""}
+  .logs-disclosure-toggle:hover {background:#292e30;border-color:#f1845c}
+  .logs-disclosure-toggle:focus-visible {outline:2px solid #f1845c;outline-offset:4px}
+  .logs-disclosure-arrow {display:inline-block;flex:none;color:#f1845c;font-size:26px;line-height:1;transition:transform .2s}
+  .logs-hide-label {display:none}
+  .logs-disclosure[open] > .logs-disclosure-toggle .logs-view-label {display:none}
+  .logs-disclosure[open] > .logs-disclosure-toggle .logs-hide-label {display:inline}
+  .logs-disclosure[open] > .logs-disclosure-toggle .logs-disclosure-arrow {transform:rotate(45deg)}
+  .logs-disclosure-content {padding-top:24px}
+  .logs-view-label small {font-size:13px;color:#b5babb;font-weight:400}
+  @media(max-width:767px) {.logs-disclosure-toggle {padding:12px 16px;font-size:15px}.logs-disclosure-content {padding-top:18px}}
+  @media(prefers-reduced-motion:reduce) {.logs-disclosure-toggle,.logs-disclosure-arrow {transition:none}}
 </style>

@@ -7,8 +7,31 @@ import { services } from '../data/services';
     {services.map((service) => <article class="service-card reveal"><div class="service-card-top"><span class="service-number">{service.number}</span><span class="mono">{service.en}</span></div><h3>{service.title}</h3><p class="service-intro">{service.intro}</p>
       {service.items && <ul class="service-list">{service.items.map(item => <li>{item}</li>)}</ul>}
       {service.groups && <div class="parts-groups">{service.groups.map(group => <div class="parts-group"><b>{group[0]}</b><p>{group[1]}</p></div>)}</div>}
+      <details class="service-extra"><summary>查看送修／委製準備資料 <span aria-hidden="true">＋</span></summary><p>{service.id === "PCB" ? "請準備設備型號、故障現象及可提供的電路板照片。" : "請準備樣品或圖面、尺寸、材質與需求數量。"}</p></details>
       <div class="service-note"><span>ASSESSMENT NOTE</span><p>{service.note}</p></div>
-    </article>)}
+    <a class="service-intake text-link" href="#intake" data-service={service.id === "PCB" ? "電路板檢測維修" : "機械零件加工製作"}>整理此類需求 <span aria-hidden="true">↗</span></a></article>)}
   </div>
   <div class="quote-note"><span class="quote-symbol">＋</span><div><b>報價說明</b><p>收到設備、零件樣品或圖面後，先確認需求與可行性；檢測／評估後提供報價，經客戶確認再施作。</p></div><span class="mono">NO WORK WITHOUT APPROVAL</span></div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.service-intake').forEach(link => {
+    link.addEventListener('click', () => {
+      const select = document.querySelector<HTMLSelectElement>('#intake-form select[name="service"]');
+      if (select && link.dataset.service) {
+        select.value = link.dataset.service;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  });
+</script>
+<style>
+  .service-extra {border-top:1px solid #d5d9d6;margin:0 0 18px}
+  .service-extra summary {display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;cursor:pointer;list-style:none;font-size:14px;font-weight:600}
+  .service-extra summary::-webkit-details-marker {display:none}
+  .service-extra summary span {color:#b53d17;display:inline-block;font-size:22px;transition:transform .2s}
+  .service-extra[open] summary span {transform:rotate(45deg)}
+  .service-extra p {font-size:15px;color:#525b65;margin:4px 0 12px}
+  .service-intake {display:inline-flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:12px;font-size:15px}
+  @media(prefers-reduced-motion:reduce){.service-extra summary span{transition:none}}
+</style>

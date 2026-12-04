@@ -17,7 +17,7 @@ import { shopInfo } from '../data/shopInfo';
 
     <button class="copy-address" data-copy={shopInfo.address}>
       {shopInfo.address}
-      <span>複製 ↗</span>
+      <span class="copy-feedback" aria-live="polite">複製 ↗</span>
     </button>
   </div>
 
@@ -35,14 +35,24 @@ import { shopInfo } from '../data/shopInfo';
 </section>
 
 <script>
-  document.querySelectorAll('[data-copy]').forEach((button) => {
+  document.querySelectorAll<HTMLButtonElement>('.copy-address[data-copy]').forEach((button) => {
     button.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(button.dataset.copy);
-        button.innerHTML = `${button.dataset.copy} <span>已複製 ✓</span>`;
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        const feedback = button.querySelector('.copy-feedback');
+        if (feedback) feedback.textContent = '已複製 ✓';
+        button.classList.add('copied');
+        setTimeout(() => { button.classList.remove('copied'); if (feedback) feedback.textContent = '複製 ↗'; }, 2200);
       } catch {
-        button.innerHTML = `${button.dataset.copy} <span>請手動複製</span>`;
+        const feedback = button.querySelector('.copy-feedback');
+        if (feedback) feedback.textContent = '請手動複製';
       }
     });
   });
 </script>
+
+<style>
+.copy-address {transition:color .18s;min-height:44px}
+.copy-address.copied,.copy-address.copied span {color:#08754e}
+.copy-address:focus-visible {outline:2px solid #b53d17;outline-offset:4px}
+</style>

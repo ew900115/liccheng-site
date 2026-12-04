@@ -1,0 +1,40 @@
+name: Design branch quality checks
+
+on:
+  push:
+    branches:
+      - design/improvements
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  astro-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Audit production dependencies (informational)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+      - name: Production root build
+        run: npm run build
+        env:
+          SITE_BASE: /
+      - name: Confirm built homepage
+        run: test -s dist/index.html
+      - name: GitHub Pages subpath compatibility build
+        run: npm run build
+        env:
+          SITE_BASE: /licheng-site/
+      - name: Confirm subpath homepage
+        run: test -s dist/index.html

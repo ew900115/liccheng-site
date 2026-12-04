@@ -1,3 +1,6 @@
+---
+import { shopInfo } from '../data/shopInfo';
+---
 <!--
   1. 使用者填寫表單
   2. 點擊「產生需求摘要」
@@ -21,7 +24,7 @@
 
       <p>
         填寫設備異常或零件委製資訊，系統會整理成詢問摘要。
-        產生摘要，複製內容後
+        產生摘要，複製內容後。</p>
         <p class="intake-contact-note">
         請務必透過電話 /LINE /email與工作室聯繫確認。
       </p>
@@ -40,7 +43,10 @@
       class="intake-form reveal"
       id="intake-form"
       novalidate
+      method="post"
     >
+      <noscript><p>請啟用 JavaScript 以整理需求，或直接致電工作室。</p></noscript>
+      <fieldset id="intake-fields" disabled>
       <div class="form-head">
         <span>REQUEST FORM / LC—LAB</span>
         <span class="mono">FORM—001</span>
@@ -164,13 +170,15 @@
         產生需求摘要 <span>↗</span>
       </button>
 
+      </fieldset>
       <div
         class="summary-panel"
         id="summary-panel"
+        tabindex="-1"
         hidden
       >
         <div class="summary-head">
-          <b>INTAKE SUMMARY / 需求摘要</b>
+          <b>需求摘要（尚未送出）</b>
           <span class="mono" id="ticket-id"></span>
         </div>
 
@@ -185,17 +193,19 @@
         </button>
 
         <p class="summary-hint">
-          請將摘要內容複製後，透過電話 /LINE /email與工作室確認。
+          請將摘要內容複製後，透過電話、LINE 或 Email 與工作室確認。LINE ID：{shopInfo.line}
         </p>
+        <div class="summary-actions"><a href={`tel:${shopInfo.tel}`}>電話諮詢</a><a href={`mailto:${shopInfo.email}`}>Email 聯繫</a></div>
+        <p id="copy-status" role="status"></p>
       </div>
     </form>
   </div>
 </section>
 
 <script>
-  const form = document.querySelector('#intake-form');
+  const form = document.querySelector<HTMLFormElement>('#intake-form');
   const error = document.querySelector('#form-error');
-  const panel = document.querySelector('#summary-panel');
+  const panel = document.querySelector<HTMLElement>('#summary-panel');
   const summary = document.querySelector('#summary-text');
 
   let ticket = '';
@@ -242,10 +252,8 @@
 
     panel.hidden = false;
 
-    panel.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest'
-    });
+    panel.focus();
+    panel.scrollIntoView({ block: 'nearest' });
   });
 
   document
@@ -254,11 +262,10 @@
       try {
         await navigator.clipboard.writeText(summary.textContent);
 
-        document.querySelector('#copy-summary').textContent =
-          '已複製 ✓';
+        document.querySelector('#copy-status').textContent = '已複製摘要';
       } catch {
-        error.textContent =
-          '無法自動複製，請選取摘要文字手動複製。';
+        document.querySelector('#copy-status').textContent = '無法自動複製，請選取摘要文字手動複製。';
       }
     });
+  document.querySelector<HTMLFieldSetElement>('#intake-fields')!.disabled = false;
 </script>

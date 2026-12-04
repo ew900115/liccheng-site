@@ -43,6 +43,8 @@ npm run preview
 - `src/pages/index.astro`：首頁組裝
 - `src/styles/global.css`：完整設計系統與響應式樣式
 - `.github/workflows/deploy.yml`：GitHub Actions 自動部署流程
+<img width="517" height="1088" alt="image" src="https://github.com/user-attachments/assets/d3710227-1dc3-4d0f-8b47-1318285842d5" />
+
 
 ## 目前狀態(2026/12/02)
 

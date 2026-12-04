@@ -1,4 +1,5 @@
 ---
+const tips = ["準備設備型號、故障描述；加工需求可提供樣品或圖面。","確認檢測範圍、規格、費用及預估交期。","確認報價與處理方式後才安排施作。","交件時確認功能或尺寸，保固依個案約定。"];
 const steps = [
   ['01','線上登記或親送／來圖','提供設備型號、異常描述，或樣品與尺寸圖面。','INTAKE'],
   ['02','量測檢測與報價','確認故障狀況、加工條件、材質與數量，評估結果。','DIAGNOSIS'],
@@ -7,5 +8,15 @@ const steps = [
 ];
 ---
 <section class="section section-wrap" id="process"><div class="section-heading reveal"><div><p class="eyebrow">WORKFLOW / 04</p><h2>流程清楚，<br />每一步都有依據。</h2></div><p class="section-intro">從初步登記到交件，先確認需求與處理方式，再進入實際施作。</p></div>
-  <div class="process-grid">{steps.map((step) => <article class="process-step reveal"><div class="process-top"><span>{step[0]}</span><i></i></div><small class="mono">{step[3]}</small><h3>{step[1]}</h3><p>{step[2]}</p></article>)}</div>
+  <div class="process-grid">{steps.map((step, index) => <article class="process-step reveal"><div class="process-top"><span>{step[0]}</span><i></i></div><small class="mono">{step[3]}</small><h3>{step[1]}</h3><p>{step[2]}</p><details class="process-extra"><summary>注意事項 <span aria-hidden="true">＋</span></summary><p>{tips[index]}</p></details></article>)}</div>
 </section>
+
+<style>
+.process-extra {margin-top:16px;border-top:1px solid #c7ceca}
+.process-extra summary {display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;min-height:44px;font-size:14px;font-weight:600;list-style:none}
+.process-extra summary::-webkit-details-marker {display:none}
+.process-extra summary span {color:#b53d17;display:inline-block;font-size:20px;transition:transform .2s}
+.process-extra[open] summary span {transform:rotate(45deg)}
+.process-extra p {font-size:14px;line-height:1.8;padding-bottom:12px}
+@media(prefers-reduced-motion:reduce){.process-extra summary span{transition:none}}
+</style>

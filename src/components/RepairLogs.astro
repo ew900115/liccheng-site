@@ -20,29 +20,32 @@ import { repairLogs } from '../data/repairLogs';
     </div>
 
     <div class="filter-row" role="group" aria-label="案例分類篩選">
-      <button class="filter-button active" data-filter="全部紀錄">
+      <button type="button" aria-pressed="true" class="filter-button active" data-filter="全部紀錄">
         維修紀錄 <span>06</span>
       </button>
 
-      <button class="filter-button" data-filter="PCB板">
+      <button type="button" aria-pressed="false" class="filter-button" data-filter="PCB板">
         PCB 板
       </button>
 
-      <button class="filter-button" data-filter="機械零件加工、製作">
+      <button type="button" aria-pressed="false" class="filter-button" data-filter="機械零件加工、製作">
         機械零件加工／製作
       </button>
     </div>
 
-    <div class="logs-grid">
+    <div class="logs-grid v1-collapsible-grid">
       {
         repairLogs.map((log) => (
-          <article class="log-card reveal" data-category={log.category}>
+          <details class="log-card reveal" data-category={log.category}>
+            <summary class="log-summary">
             <div class="log-top">
               <span class="mono">{log.id}</span>
               <span class="log-category">{log.category}</span>
             </div>
 
             <h3>{log.device}</h3>
+            <span class="log-toggle"><span class="log-closed">展開詳細說明</span><span class="log-open">收合詳細說明</span><span class="log-arrow" aria-hidden="true">＋</span></span>
+            </summary>
 
             <div class="log-detail">
               <small>01 / SYMPTOM — 異常現象／需求</small>
@@ -63,32 +66,52 @@ import { repairLogs } from '../data/repairLogs';
               <span>交期：{log.turnaround}</span>
               <span>費用：{log.costRange}</span>
             </div>
-          </article>
+          </details>
         ))
       }
     </div>
 
     <p class="logs-disclaimer">
-      ※ 內容不代表案件固定報價。
+      ※ 以下為服務情境示例，非經確認的實際完工紀錄；交期與費用僅供說明，依個案評估。
     </p>
   </div>
 </section>
 
 <script>
-  const filterButtons = document.querySelectorAll('.filter-button');
-  const cards = document.querySelectorAll('.log-card');
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('#logs .filter-button');
+  const cards = document.querySelectorAll<HTMLDetailsElement>('#logs .log-card');
 
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      filterButtons.forEach((item) => item.classList.remove('active'));
+      filterButtons.forEach((item) => { item.classList.remove('active'); item.setAttribute('aria-pressed', 'false'); });
       button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
 
       const filter = button.dataset.filter;
 
       cards.forEach((card) => {
         card.hidden =
           filter !== '全部紀錄' && card.dataset.category !== filter;
+        if (card.hidden) card.open = false;
       });
     });
   });
 </script>
+
+<style>
+  .v1-collapsible-grid { align-items: start; }
+  .log-summary { list-style: none; cursor: pointer; }
+  .log-summary::-webkit-details-marker { display: none; }
+  .log-summary::marker { content: ""; }
+  .log-summary:focus-visible, .filter-button:focus-visible { outline: 2px solid #f1845c; outline-offset: 4px; }
+  .log-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #343a3d; min-height: 44px; padding: 8px 0; color: #f1845c; font-size: 13px; }
+  .log-arrow { display: inline-block; font-size: 24px; line-height: 1; transition: transform .2s ease; }
+  .log-open { display: none; }
+  .log-card[open] .log-open { display: inline; }
+  .log-card[open] .log-closed { display: none; }
+  .log-card[open] .log-arrow { transform: rotate(45deg); }
+  .log-card[open] { border-color: #d94e1f; }
+  .filter-button { min-height: 44px; }
+  .log-card { overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) { .log-arrow { transition: none; } }
+</style>

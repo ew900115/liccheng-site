@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/taste.css';
 import { asset, basePath } from '../lib/paths';
 import { shopInfo } from '../data/shopInfo';
 import { services } from '../data/services';
@@ -79,14 +80,16 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" data-type="service" data-radius="sharp" data-motion="quiet">
   <head>
     <meta name="google-site-verification" content="4D-1HDWvRsy7fg2RL45Ve0UH9Yyja9YBjXfb7gcPQH8" />
     <meta charset="UTF-8" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#f7f8f7" />
+    <meta name="theme-color" content="#f5f2eb" />
     <title>{title}</title>
     {!noindex && <link rel="canonical" href={canonical.href} />}
     <link rel="icon" type="image/png" href={asset('LClogo.png')} />

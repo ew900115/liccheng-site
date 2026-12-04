@@ -21,7 +21,7 @@
 
       <p>
         填寫設備異常或零件委製資訊，系統會整理成詢問摘要。
-        產生摘要，複製內容後
+        產生摘要，複製內容後。</p>
         <p class="intake-contact-note">
         請務必透過電話 /LINE /email與工作室聯繫確認。
       </p>
@@ -39,13 +39,17 @@
     <form
       class="intake-form reveal"
       id="intake-form"
+      method="post"
       novalidate
     >
+      <noscript><p>請啟用 JavaScript 或直接致電工作室。</p></noscript>
+      <fieldset id="intake-fields" disabled>
       <div class="form-head">
         <span>REQUEST FORM / LC—LAB</span>
         <span class="mono">FORM—001</span>
       </div>
 
+      <div class="intake-progress"><span id="intake-progress-text" aria-live="polite">必填資料 0 / 5</span><progress id="intake-progress" value="0" max="5" aria-label="必填資料完成度"></progress></div>
       <label>
         服務類型
 
@@ -164,13 +168,15 @@
         產生需求摘要 <span>↗</span>
       </button>
 
+      </fieldset>
       <div
+        tabindex="-1"
         class="summary-panel"
         id="summary-panel"
         hidden
       >
         <div class="summary-head">
-          <b>INTAKE SUMMARY / 需求摘要</b>
+          <b>INTAKE SUMMARY / 需求摘要（尚未送出）</b>
           <span class="mono" id="ticket-id"></span>
         </div>
 
@@ -193,9 +199,22 @@
 </section>
 
 <script>
-  const form = document.querySelector('#intake-form');
+  const form = document.querySelector<HTMLFormElement>('#intake-form');
+  const fields = document.querySelector<HTMLFieldSetElement>('#intake-fields');
+  const progress = document.querySelector<HTMLProgressElement>('#intake-progress');
+  const progressText = document.querySelector('#intake-progress-text');
+  function updateProgress() {
+    if (!form || !progress || !progressText) return;
+    const required = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required]'));
+    const count = required.filter(el => el.value.trim() && el.validity.valid).length;
+    progress.max = required.length;
+    progress.value = count;
+    progressText.textContent = '必填資料 ' + count + ' / ' + required.length;
+  }
+  form?.addEventListener('input', updateProgress);
+  form?.addEventListener('change', updateProgress);
   const error = document.querySelector('#form-error');
-  const panel = document.querySelector('#summary-panel');
+  const panel = document.querySelector<HTMLElement>('#summary-panel');
   const summary = document.querySelector('#summary-text');
 
   let ticket = '';
@@ -203,6 +222,7 @@
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
 
+    if (!error || !panel || !summary || !form) return;
     error.textContent = '';
     panel.hidden = true;
 
@@ -238,12 +258,14 @@
     ].join('\n');
 
     summary.textContent = content;
-    document.querySelector('#ticket-id').textContent = ticket;
+    const ticketEl = document.querySelector('#ticket-id');
+    if (ticketEl) ticketEl.textContent = ticket;
 
     panel.hidden = false;
 
+    panel.focus({ preventScroll: true });
     panel.scrollIntoView({
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       block: 'nearest'
     });
   });
@@ -252,13 +274,24 @@
     .querySelector('#copy-summary')
     ?.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(summary.textContent);
+        await navigator.clipboard.writeText(summary?.textContent ?? '');
 
-        document.querySelector('#copy-summary').textContent =
-          '已複製 ✓';
+        const copyButton = document.querySelector('#copy-summary');
+        if (copyButton) copyButton.textContent = '已複製 ✓';
       } catch {
-        error.textContent =
-          '無法自動複製，請選取摘要文字手動複製。';
+        if (error) error.textContent = '無法自動複製，請選取摘要文字手動複製。';
       }
     });
+  if (fields) fields.disabled = false;
+  updateProgress();
 </script>
+
+<style>
+.intake-form #intake-fields {padding:0;margin:0;border:0;min-width:0}
+.intake-form #intake-fields>label {display:block;font-size:14px;font-weight:600;margin-bottom:17px}
+.intake-progress {display:grid;gap:8px;margin-bottom:22px;font-size:14px;color:#525b65}
+.intake-progress progress {width:100%;height:8px;accent-color:#b53d17}
+.check-label {min-height:44px}
+.check-label:has(input:checked) {border-color:#b53d17;background:#f8e9e2;color:#8b3216}
+.summary-panel:focus-visible {outline:2px solid #b53d17;outline-offset:4px}
+</style>

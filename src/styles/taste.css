@@ -291,3 +291,5 @@ body {background:var(--taste-paper); color:var(--taste-ink); font-size:16px; lin
   html {scroll-behavior:auto}
   .taste-service-visual svg,.taste-inline-link span,.taste-primary-action,.taste-example-arrow {transition:none}
 }
+
+.taste-art-disclosure {font-size:12px;color:#afc0b4;margin:17px 0 0;line-height:1.6}

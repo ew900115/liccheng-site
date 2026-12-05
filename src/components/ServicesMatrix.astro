@@ -2,7 +2,7 @@
 import { services } from '../data/services';
 ---
 <section class="section section-wrap" id="services">
-  <div class="section-heading reveal"><div><p class="eyebrow">CAPABILITIES / 02</p><h2>從電路診斷到零件製作，<br />回應設備現場的需求。</h2></div><p class="section-intro">以檢測資訊與規格確認，協助客戶掌握維修委製依據。</p></div>
+  <div class="section-heading reveal"><div><p class="eyebrow">CAPABILITIES / 02</p><h2>從電路診斷到零件製作<br />回應設備現場的需求。</h2></div><p class="section-intro">以檢測資訊與規格確認，協助客戶掌握維修委製依據。</p></div>
   <div class="service-grid">
     {services.map((service) => <article class="service-card reveal"><div class="service-card-top"><span class="service-number">{service.number}</span><span class="mono">{service.en}</span></div><h3>{service.title}</h3><p class="service-intro">{service.intro}</p>
       {service.items && <ul class="service-list">{service.items.map(item => <li>{item}</li>)}</ul>}
